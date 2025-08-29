@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      padding-top: 70px;
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+
+
+    .chef-section img {
+      height: 220px;
+      width: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .chef-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .chef-section h2 {
+      font-weight: bold;
+    }
+
+    .chef-section h3 {
+      color: #dc3545;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+
+    .text-warning {
+      font-size: 18px;
+    }
+
+
+    .hsec {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      text-align: center;
+      background: #fff;
+      padding: 40px 20px;
+      margin: 30px auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .hsec div {
+      max-width: 200px;
+    }
+
+    .hsec i {
+      font-size: 40px;
+      color: #dc3545;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .hsec i:hover {
+      transform: scale(1.2);
+      color: #b02a37;
+
+    }
+
+    .hsec h5 {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hsec p {
+      font-size: 14px;
+      color: #6c757d;
+    }
+    .my
+    
+    {
+      position: relative;
+      top:175px;
+      display: flex;
+    }
+   .share-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            height: 250px;
+            position:absolute;
+            left:600px;
+            bottom: 150px;
+        }
+
+        .share-title {
+            text-align: center;
+            color: rgb(255, 0, 0);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .share-btn {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .share-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .share-btn:hover::before {
+            left: 100%;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .share-btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Social Platform Colors */
+        .facebook {
+            background: linear-gradient(45deg, #1877f2, #42a5f5);
+        }
+
+        .twitter {
+            background: linear-gradient(45deg, #1da1f2, #64b5f6);
+        }
+
+        .linkedin {
+            background: linear-gradient(45deg, #0077b5, #42a5f5);
+        }
+
+        .whatsapp {
+            background: linear-gradient(45deg, #25d366, #66bb6a);
+        }
+
+        .telegram {
+            background: linear-gradient(45deg, #0088cc, #42a5f5);
+        }
+
+        .reddit {
+            background: linear-gradient(45deg, #ff4500, #ff8a65);
+        }
+
+        .pinterest {
+            background: linear-gradient(45deg, #bd081c, #e57373);
+        }
+
+        .email {
+            background: linear-gradient(45deg, #ea4335, #ef5350);
+        }
+
+        /* Ripple Effect */
+        .share-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .share-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .share-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Tooltip */
+        .share-btn .tooltip {
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        .share-btn .tooltip::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid rgba(0, 0, 0, 0.8);
+        }
+
+        .share-btn:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            bottom: -40px;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .share-container:hover .share-btn:nth-child(odd) {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .share-container:hover .share-btn:nth-child(even) {
+            animation: float 3s ease-in-out infinite 1.5s;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .share-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .share-buttons {
+                gap: 15px;
+            }
+            
+            .share-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .share-title {
+                font-size: 20px;
+            }
+        }
+
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger bg-gradient fixed-top">
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+          <ul class="navbar-nav mb-2 mx-auto mb-lg-0">
+            <li class="nav-item"><a class="nav-link text-light" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="product.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link text-body-emphasis active" href="#"><b>About</b></a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="fav product.html">Favorite Product</a></li>
+          </ul>
+          </ul>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link btn-logout">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Chef Section -->
+  <main>
+    <section class="chef-section py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Chef Image -->
+          <div class="col-md-5 text-center mb-4 mb-md-0">
+            <img src="chef.png" alt="Our Chef">
+            <h2 class="mt-3">Chef Antonio</h2>
+            <p class="text-muted"><i class="fa-solid fa-star text-warning"></i> 10 Years of Experience</p>
+          </div>
+          <!-- Chef Info -->
+          <div class="col-md-7">
+            <h3>Meet Our Chef</h3>
+            <p>
+              Our head chef, <b>Chef Antonio</b>, has over <b>10 years of experience</b> crafting
+              authentic Italian pizzas. With a passion for fresh ingredients and traditional techniques,
+              he ensures every slice is full of flavor and quality.
+            </p>
+            <p>
+              From wood-fired classics to modern creations, Chef Antonio’s recipes bring
+              people together to enjoy the art of pizza-making.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hsec">
+      <div><i class="fa-solid fa-motorcycle"></i>
+        <h5>Free Delivery</h5>
+        <p>Get your orders delivered for free</p>
+      </div>
+      <div><i class="fa-solid fa-money-check"></i>
+        <h5>Secure Payment</h5>
+        <p>Pay easily with your credit card</p>
+      </div>
+      <div><i class="fas fa-stopwatch"></i>
+        <h5>24/7 Service</h5>
+        <p>We are available all day, every day</p>
+      </div>
+    </section>
+    <section class="my">
+      <div class="card shadow-lg ms-5" style="width: 20rem; border-radius: 15px;margin: 20px;">
+        <img src="mazen.jpg" class="card-img-top rounded-top" alt="Mazen Ahmed">
+        <div class="card-body">
+          <h4 class="card-title fw-bold">Mazen Ahmed</h4>
+          <p class="card-text text-muted">
+            Hello! 👋 I am <b>Mazen Ahmed</b>, the <b>creator and developer</b> of this website. <br><br>
+            I’m a <b>Front-End Developer</b>, <b>Problem Solver</b>, and <b>Math Teacher Assistant</b>.
+            I built this site to combine my love for coding, design, and helping others.
+          </p>
+        </div>
+      </div>
+       <div class="share-container">
+        <h2 class="share-title">My Social Media</h2>
+        <div class="share-buttons">
+            <a href="https://www.facebook.com/mazen.ghorab.77?locale=ar_AR" target="_blank" class="share-btn facebook" data-platform="facebook">
+                f
+                <span class="tooltip">Share on Facebook</span>
+            </a>
+            <a href="#" class="share-btn twitter" data-platform="twitter">
+                𝕏
+                <span class="tooltip">Share on X (Twitter)</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mazen-ahmed-023181351?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="share-btn linkedin" target="_blank" data-platform="linkedin">
+                in
+                <span class="tooltip">Share on LinkedIn</span>
+            </a>
+            <a href="https://wa.me/01025144915" target="_blank" class="share-btn whatsapp" data-platform="whatsapp">
+                ⟡
+                <span class="tooltip">Share on WhatsApp</span>
+            </a>
+            <a href="https://t.me/mazena7med56" target="_blank" class="share-btn telegram" data-platform="telegram">
+                ✈
+                <span class="tooltip">Share on Telegram</span>
+            </a>
+            <a href="#" class="share-btn reddit" data-platform="reddit">
+                r
+                <span class="tooltip">Share on Reddit</span>
+            </a>
+            <a href="#" class="share-btn pinterest" data-platform="pinterest">
+                P
+                <span class="tooltip">Pin on Pinterest</span>
+            </a>
+            <a href="mailto:mazenghorab2006@gmail.com" target="_blank" class="share-btn email" data-platform="email">
+                @
+                <span class="tooltip">Share via Email</span>
+            </a>
+        </div>
+    </div>
+
+    </section>
+
+
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

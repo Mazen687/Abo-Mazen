@@ -1,0 +1,120 @@
+.hfirst
+{
+  position: relative;
+  top: 55px;
+
+}
+.hfirstt {
+  position: relative;
+  padding: 50px;
+  top: 200px;
+
+}
+.hfirstt img 
+{
+  width: 100%;
+  height: 250px;
+
+}
+.tet {
+  position: relative;
+  text-align: center;
+  margin-right: 125px;
+  top: 200px;
+font-size: 50px;
+}
+img {
+  width: 100%;
+}
+
+.hsec {
+  position: relative;
+  top: 55px;
+  display: flex;
+  padding: 50px;
+  background-color: #fff;
+  justify-content: space-evenly;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.textt {
+  position: relative;
+  top: 68px;
+  text-align: center;
+}
+
+.hsec img {
+  width: 100%;
+  height: 250px;
+}
+footer {
+  background-color: rgba(10, 20, 62, 0.93);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding: 30px 50px;
+  position: relative;
+}
+
+.b1 h1 {
+  position: absolute;
+  top: 10px;
+  font-size: 35px;
+  margin-bottom: 30px;
+  text-decoration: underline rgba(5, 5, 244, 0.83);
+}
+
+.b1 span i {
+  /* position: absolute; */
+  /* top:20px; */
+  padding: 7px;
+  border-radius: 50%;
+  background-color: rgba(126, 125, 125, 0.76);
+  cursor: pointer;
+  font-size: 25px;
+  color: #ffffff;
+  margin: 0 5px;
+  transition: 0.3s;
+}
+
+.b1 span {
+  margin-top: 20px;
+
+}
+
+.b1 span:hover i {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 1px 1px 5px rgb(52, 255, 195);
+}
+
+.btn-logout {
+    background-color: #007bff; /* أزرق */
+    color: white !important;   /* نص أبيض */
+    padding: 8px 20px;         /* مساحة داخلية */
+    border-radius: 12px;       /* حواف مدورة */
+    text-decoration: none;     /* إزالة underline */
+    transition: background 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: #0056b3; /* أزرق داكن عند hover */
+    color: white !important;
+}
+
+
+@media (max-width:375px) {
+  .hfirst img {
+    height: 400px
+  }
+}
+.goldd:hover 
+{
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); /* black shadow */
+}

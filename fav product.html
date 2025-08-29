@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite Products</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #saved-container.empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger bg-gradient fixed-top">
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+          <ul class="navbar-nav mb-2 mx-auto mb-lg-0">
+            <li class="nav-item"><a class="nav-link text-light" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="product.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link text-body-emphasis active" href="#"><b>Favorite Product</b></a></li>
+          </ul>
+              </ul>
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link btn-logout">Logout</a>
+                        </li>
+                    </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <div class="container mt-5 pt-5">
+    <div id="saved-container" class="row"></div>
+  </div>
+
+  <script>
+    const items = [
+      { title: "Pepperoni", text: "200$", img: "Pepperoni.png" },
+      { title: "Salami", text: "220$", img: "salami.png" },
+      { title: "Prosciutoo", text: "270$", img: "PROSCIUTTO.png" },
+      { title: "Mixed Veggies", text: "250$", img: "MIXED VEGGIES.png" },
+      { title: "Truffle Lover", text: "280$", img: "Truffle lover.png" },
+      { title: "Chicken Pesto", text: "260$", img: "Chicken Pesto.png" },
+      { title: "House Special", text: "320$", img: "House special.png" },
+      { title: "Emma's Choice", text: "350$", img: "Emma choice.png" },
+      { title: "Wiseguy", text: "270$", img: "Wiseguy.png" },
+      { title: "Chiken Terkiy", text: "190$", img: "chiken terkiy.png" },
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSaved();
+    });
+
+    function renderSaved() {
+      let saved = localStorage.getItem("savedCards");
+      let savedCards = saved ? saved.split(",").filter(x => x.trim() !== "") : [];
+      const container = document.getElementById("saved-container");
+
+      container.innerHTML = "";
+
+      if (savedCards.length === 0) {
+        container.classList.add("empty");
+        container.innerHTML = `<h4 class="text-muted">No saved products yet ❤️</h4>`;
+        return;
+      }
+
+      container.classList.remove("empty");
+
+      items.forEach(item => {
+        if (savedCards.includes(item.title)) {
+          const col = document.createElement("div");
+          col.className = "col-md-4 col-sm-6 mb-4";
+
+          col.innerHTML = `
+            <div class="card shadow-sm" style="width: 18rem;">
+              <img src="${item.img}" class="card-img-top" alt="${item.title}">
+              <div class="card-body text-center">
+                <h5 class="card-title d-flex justify-content-center align-items-center gap-2">
+                  ${item.title} 
+                  <i class="fa-solid fa-heart text-danger"></i>
+                </h5>
+                <p class="card-text">${item.text}</p>
+                <button class="btn btn-outline-danger btn-sm remove-btn">❌ Remove</button>
+              </div>
+            </div>
+          `;
+
+          col.querySelector(".remove-btn").addEventListener("click", () => {
+            Swal.fire({
+              title: "Are you sure?",
+              text: "This product will be removed from your favorites.",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#d33",
+              cancelButtonColor: "#3085d6",
+              confirmButtonText: "Yes, remove it!"
+            }).then((result) => {
+              if (result.isConfirmed) {
+                savedCards = savedCards.filter(title => title !== item.title);
+                localStorage.setItem("savedCards", savedCards.join(","));
+                renderSaved();
+                Swal.fire("Removed!", "The product has been removed.", "success");
+              }
+            });
+          });
+
+          container.appendChild(col);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

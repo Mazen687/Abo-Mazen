@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .card {
+            border: none;
+            border-radius: 15px;
+            background-color: #fffdf7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-body {
+            background-color: #fffdf7;
+            color: #2b2b2b;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #2b2b2b;
+        }
+
+        .card-text {
+            font-weight: bold;
+            color: #d62828;
+        }
+
+        .fa-heart {
+            color: gray;
+            transition: transform 0.2s ease, color 0.3s ease;
+        }
+
+        .fa-heart:hover {
+            color: #f77f00;
+            transform: scale(1.2);
+        }
+
+        .fa-heart.favorited {
+            color: #d62828 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-danger bg-gradient fixed-top">
+            <div class="container-fluid">
+
+                <!-- زرار توسيع النافبار للموبايل -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- عناصر النافبار -->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <!-- Home في النص -->
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active text-body-emphasis" aria-current="page" href="#"><b>Home</b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="product.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="fav product.html">Favorite Product</a>
+                        </li>
+
+
+                    </ul>
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link btn-logout">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hfirst">
+            <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://img.pikbest.com/origin/08/98/84/12kpIkbEsTWgP.jpg!bwr800"
+                            class="d-block w-100" alt="...">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="textt">
+                <h3>BEST SELLERS</h3>
+            </div>
+            <div class="hsec">
+                <div class="card" style="width: 18rem;">
+                    <img src="Truffle lover.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">Truffle Lover
+                        </p>
+                        <p>280$</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="Pepperoni.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <p class="card-text"> Pepperoni</p>
+                        <p>200$</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="Chicken Pesto.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">Chicken Pesto</p>
+                        <p>260$</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <div>
+                <h1>Our Social Media</h1>
+                <div class="b1">
+                    <span><i class="fa-brands fa-facebook"></i></span>
+                    <span><i class="fa-brands fa-whatsapp"></i></span>
+                    <span><i class="fa-brands fa-instagram"></i></span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+</body>
+
+</html
